@@ -7,5 +7,4 @@ int     ft_putstr(char *str, size_t *size_written)
         ft_putchar(*str, size_written);
         str++;
     }
-    return(1);
 }

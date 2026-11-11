@@ -61,10 +61,14 @@ int	ft_printf(const char *elements, ...)
 	va_end(ap);
 	return (size_written);
 }
+#include <fcntl.h>
 int	main()
 {
-	int b = 12;
-	int c = printf("%p\n", &b);
-	int m = ft_printf("%p\n", &b);
-	printf("%d\n", c);
+	//int b = 2700;
+	
+	close (1);
+	printf("%c\n", 'b');
+	int c = fflush(stdout);
+	dprintf(2, "%d", c);
+	//printf("qbcd% //(9damo null terminator)"); should print the string but returns -1
 }
