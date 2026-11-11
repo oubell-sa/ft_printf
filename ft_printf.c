@@ -6,18 +6,12 @@ void	ft_manage_flags(char flag, va_list *ap, size_t *size_written)
 		ft_putchar(va_arg(*ap, int), size_written);
 	else if (flag == 's')
 		ft_putstr(va_arg(*ap, char *), size_written);
-	//else if (flag == 'p')
-	//	ft_putaddress(va_arg(*ap, void *), size_written);
-	/*if else (elements[i] == '%' && elements[i + 1] == 'd')
-		ft_putstr();
-	if else (elements[i] == '%' && elements[i + 1] == 'i')
-		ft_putstr();
-	if else (elements[i] == '%' && elements[i + 1] == 'u')
-		ft_putstr();*/
+	else if (flag == 'p')
+		ft_putadr(va_arg(*ap, void *), size_written);
+	else if (flag == 'd' || flag == 'i')
+		ft_putnbr_id(va_arg(*ap, int), size_written);
 	else if (flag == 'x' || flag == 'X')
-		ft_putnbr_base(va_arg(*ap, unsigned int), flag, size_written);
-	//if else (elements[i] == '%' && elements[i + 1] == 'X')
-	//	ft_putstr();*/
+		ft_putnbr_xX(va_arg(*ap, unsigned int), flag, size_written);
 }
 
 int	ft_isflag(char flag)
@@ -69,6 +63,8 @@ int	ft_printf(const char *elements, ...)
 }
 int	main()
 {
-	int b = printf("%X\n", 44);
-	printf("%d\n", b);
+	int b = 12;
+	int c = printf("%p\n", &b);
+	int m = ft_printf("%p\n", &b);
+	printf("%d\n", c);
 }

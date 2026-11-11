@@ -8,10 +8,9 @@
 
 int     ft_putchar(char c, size_t *size_written);
 int     ft_putstr(char *str, size_t *size_written);
-//void     ft_putaddress(void *addr, size_t *size_written);
-void	ft_putnbr_base(unsigned int nbr, char base_flag , size_t *size_written);
-
-
+void	ft_putnbr_xX(unsigned int nbr, char base_flag , size_t *size_written);
+void	ft_putnbr_id(int nbr, size_t *size_written);
+void	ft_putadr(void *address, size_t *size_written);
 
 
 
