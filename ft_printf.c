@@ -6,18 +6,18 @@ void	ft_manage_flags(char flag, va_list *ap, size_t *size_written)
 		ft_putchar(va_arg(*ap, int), size_written);
 	else if (flag == 's')
 		ft_putstr(va_arg(*ap, char *), size_written);
-	else if (flag == 'p')
-		ft_putaddress(va_arg(*ap, void *), size_written);
+	//else if (flag == 'p')
+	//	ft_putaddress(va_arg(*ap, void *), size_written);
 	/*if else (elements[i] == '%' && elements[i + 1] == 'd')
 		ft_putstr();
 	if else (elements[i] == '%' && elements[i + 1] == 'i')
 		ft_putstr();
 	if else (elements[i] == '%' && elements[i + 1] == 'u')
-		ft_putstr();
-	if else (elements[i] == '%' && elements[i + 1] == 'x')
-		ft_putstr();
-	if else (elements[i] == '%' && elements[i + 1] == 'X')
 		ft_putstr();*/
+	else if (flag == 'x' || flag == 'X')
+		ft_putnbr_base(va_arg(*ap, unsigned int), flag, size_written);
+	//if else (elements[i] == '%' && elements[i + 1] == 'X')
+	//	ft_putstr();*/
 }
 
 int	ft_isflag(char flag)
@@ -40,7 +40,7 @@ int	ft_printf(const char *elements, ...)
 	size_written = 0;
 	while (elements[i])
 	{
-		if (elements[i] == '%')
+		if (elements[i] == '%' && elements[i + 1])
 		{
 			i++;
 			if (ft_isflag(elements[i]) == 1)
@@ -69,7 +69,6 @@ int	ft_printf(const char *elements, ...)
 }
 int	main()
 {
-	int g = 0;
-	int b = ft_printf("%c%%%s", 'b', "byby");
+	int b = printf("%X\n", 44);
 	printf("%d\n", b);
 }
