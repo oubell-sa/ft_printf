@@ -1,17 +1,18 @@
 #include "ft_printf.h"
 
-void	ft_manage_flags(char flag, va_list *ap, size_t *size_written)
+int	ft_manage_flags(char flag, va_list *ap, size_t *size_written)
 {
 	if (flag == 'c')
-		ft_putchar(va_arg(*ap, int), size_written);
+		return(ft_putchar(va_arg(*ap, int), size_written));
 	else if (flag == 's')
-		ft_putstr(va_arg(*ap, char *), size_written);
+		return(ft_putstr(va_arg(*ap, char *), size_written));
 	else if (flag == 'p')
-		ft_putadr(va_arg(*ap, void *), size_written);
+		return (ft_putadr(va_arg(*ap, void *), size_written));
 	else if (flag == 'd' || flag == 'i')
-		ft_putnbr_id(va_arg(*ap, int), size_written);
-	else if (flag == 'x' || flag == 'X')
-		ft_putnbr_xX(va_arg(*ap, unsigned int), flag, size_written);
+		return (ft_putnbr_id(va_arg(*ap, int), size_written));
+	else if (flag == 'x' || flag == 'X' || flag == 'u')
+		return (ft_putnbr_xuX(va_arg(*ap, unsigned int), flag, size_written));
+	return(0);
 }
 
 int	ft_isflag(char flag)
@@ -26,7 +27,7 @@ int	ft_isflag(char flag)
 int	ft_printf(const char *elements, ...)
 {
 	size_t	i;
-	size_t	size_written; 		
+	size_t	size_written;		
 	va_list	ap;
 	
 	va_start(ap, elements);
@@ -39,7 +40,11 @@ int	ft_printf(const char *elements, ...)
 			i++;
 			if (ft_isflag(elements[i]) == 1)
 			{
-				ft_manage_flags(elements[i], &ap, &size_written);
+				if (ft_manage_flags(elements[i], &ap, &size_written) == -1)
+				{	
+					return (-1);
+					va_end(ap);
+				}
 				i++;
 			}
 			if (elements[i - 1] == '%')
@@ -66,9 +71,10 @@ int	main()
 {
 	//int b = 2700;
 	
-	close (1);
-	printf("%c\n", 'b');
-	int c = fflush(stdout);
-	dprintf(2, "%d", c);
+	//close (1);
+	int c = printf("said%");
+	//fflush(stdout);
+	//dprintf(2, "%d", c);
+	//printf("%d", c);
 	//printf("qbcd% //(9damo null terminator)"); should print the string but returns -1
 }
