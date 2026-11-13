@@ -4,7 +4,7 @@ int	main()
 	//int b = 2700;
 	
 	//close (1);
-	printf(" %%%%  ");
+	printf(" %%  ");
 	//int c = fflush(stdout);
 	//dprintf(2, "%d", c);
 	//printf("%d", c);

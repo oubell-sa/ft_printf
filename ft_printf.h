@@ -11,7 +11,7 @@ int     ft_putstr(char *str, size_t *size_written);
 int     ft_put_xuX(unsigned int nbr, char base_flag , size_t *size_written);
 int     ft_put_id(int nbr, size_t *size_written);
 int     ft_putadr(void *address, size_t *size_written);
-int     ft_printf(char *elements);
+int     ft_printf(const char *elements, ...);
 
 
 #endif 

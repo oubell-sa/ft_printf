@@ -38,6 +38,11 @@ int	ft_printf(const char *elements, ...)
 		if (elements[i] == '%' && elements[i + 1])
 		{
 			i++;
+			if (elements[i] == '%')
+			{
+				ft_putchar('%', &size_written);
+				i++;
+			}
 			if (ft_isflag(elements[i]) == 1)
 			{
 				if (ft_manage_flags(elements[i], &ap, &size_written) == -1)
@@ -47,14 +52,14 @@ int	ft_printf(const char *elements, ...)
 				}
 				i++;
 			}
-			if (elements[i - 1] == '%')
+			/*if (elements[i - 1] == '%')
 			{
 				while(elements[i] == '%' && elements[i + 1] == '%')
 				{	
 					i++;
 					ft_putchar('%', &size_written);
 				}
-			}
+			}*/
 		}
 		else if(elements[i])
 		{
