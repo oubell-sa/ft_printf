@@ -11,7 +11,7 @@ int     ft_manage_base_flags(unsigned int nbr, size_t *size_written, char *base,
         return (0);
 }
 
-int	ft_putnbr_xuX(unsigned int nbr, char base_flag, size_t *size_written)
+int	ft_put_xuX(unsigned int nbr, char base_flag, size_t *size_written)
 {
         char *base;
         unsigned int     base_lenght;

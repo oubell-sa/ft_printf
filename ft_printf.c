@@ -9,9 +9,9 @@ int	ft_manage_flags(char flag, va_list *ap, size_t *size_written)
 	else if (flag == 'p')
 		return (ft_putadr(va_arg(*ap, void *), size_written));
 	else if (flag == 'd' || flag == 'i')
-		return (ft_putnbr_id(va_arg(*ap, int), size_written));
+		return (ft_put_id(va_arg(*ap, int), size_written));
 	else if (flag == 'x' || flag == 'X' || flag == 'u')
-		return (ft_putnbr_xuX(va_arg(*ap, unsigned int), flag, size_written));
+		return (ft_put_xuX(va_arg(*ap, unsigned int), flag, size_written));
 	return(0);
 }
 
@@ -41,9 +41,9 @@ int	ft_printf(const char *elements, ...)
 			if (ft_isflag(elements[i]) == 1)
 			{
 				if (ft_manage_flags(elements[i], &ap, &size_written) == -1)
-				{	
-					return (-1);
+				{
 					va_end(ap);
+					return (-1);
 				}
 				i++;
 			}
@@ -67,14 +67,14 @@ int	ft_printf(const char *elements, ...)
 	return (size_written);
 }
 #include <fcntl.h>
-int	main()
+/*int	main()
 {
 	//int b = 2700;
 	
-	//close (1);
-	int c = printf("said%");
-	//fflush(stdout);
-	//dprintf(2, "%d", c);
+	close (1);
+	printf(" %% ");
+	int c = fflush(stdout);
+	dprintf(2, "%d", c);
 	//printf("%d", c);
 	//printf("qbcd% //(9damo null terminator)"); should print the string but returns -1
-}
+}*/
