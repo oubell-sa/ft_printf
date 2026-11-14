@@ -4,7 +4,8 @@ int     ft_manage_base_flags(unsigned int nbr, size_t *size_written, char *base,
 {
         if (nbr >= base_lenght)
         {
-                ft_manage_base_flags(nbr / base_lenght , size_written, base, base_lenght);
+                if (ft_manage_base_flags(nbr / base_lenght , size_written, base, base_lenght) == -1)
+                        return (-1);
         }
         if (ft_putchar(base[nbr % base_lenght], size_written) == -1)
                 return (-1);

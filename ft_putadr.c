@@ -6,7 +6,8 @@ int    ft_manage_putadr(unsigned long long addr, size_t *size_written)
 
     if (addr >= 16)
     {
-        ft_manage_putadr(addr / 16 , size_written);
+        if (ft_manage_putadr(addr / 16 , size_written) == -1)
+            return (-1);
     }
     if (ft_putchar(base[addr % 16] , size_written) == -1)
         return (-1);
