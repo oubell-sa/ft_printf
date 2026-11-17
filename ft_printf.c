@@ -12,6 +12,8 @@ int	ft_manage_flags(char flag, va_list *ap, size_t *size_written)
 		return (ft_put_id(va_arg(*ap, int), size_written));
 	else if (flag == 'x' || flag == 'X' || flag == 'u')
 		return (ft_put_xuX(va_arg(*ap, unsigned int), flag, size_written));
+	else if (flag == '%')
+		return (ft_putchar('%', size_written));
 	return(-1);
 }
 
@@ -29,16 +31,7 @@ int	ft_printf(const char *elements, ...)
 		if (elements[i] == '%' && elements[i + 1])
 		{
 			i++;
-			if (elements[i] == '%')
-			{
-
-				if (ft_putchar('%', &size_written) == -1)
-				{
-					va_end(ap);
-					return (-1);
-				}
-			}
-			else if (ft_manage_flags(elements[i], &ap, &size_written) == -1)
+			if (ft_manage_flags(elements[i], &ap, &size_written) == -1)
 			{
 				va_end(ap);
 				return (-1);

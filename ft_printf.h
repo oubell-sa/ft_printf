@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include <unistd.h>
-#include <stddef.h>
+#include <stddef.h>  
 
 int     ft_putchar(char c, size_t *size_written);
 int     ft_putstr(char *str, size_t *size_written);
