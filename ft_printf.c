@@ -20,47 +20,26 @@ int	ft_manage_flags(char flag, va_list *ap, size_t *size_written)
 int	ft_printf(const char *elements, ...)
 {
 	size_t	i;
-	size_t	size_written;		
+	size_t	size_written;
+	ssize_t	ret;		
 	va_list	ap;
 	
 	va_start(ap, elements);
 	i = 0;
 	size_written = 0;
-	while (elements[i])
+	ret = 0;
+	if (!elements)
+		ret = -1;
+	while (ret != -1 && elements[i])
 	{
 		if (elements[i] == '%' && elements[i + 1])
-		{
-			i++;
-			if (ft_manage_flags(elements[i], &ap, &size_written) == -1)
-			{
-				va_end(ap);
-				return (-1);
-			}
-			i++;
-		}
-		else if(elements[i])
-		{	
-			if (ft_putchar(elements[i], &size_written) == -1)
-			{
-				va_end(ap);
-				return (-1);
-			}
-			i++;
-		}
-		
+			ret = ft_manage_flags(elements[++i], &ap, &size_written);
+		else
+			ret = ft_putchar(elements[i], &size_written);
+		i++;
 	}
 	va_end(ap);
+	if (ret == -1)
+		return (-1);
 	return (size_written);
 }
-#include <fcntl.h>
-/*int	main()
-{
-	//int b = 2700;
-	
-	close (1);
-	printf(" %% ");
-	int c = fflush(stdout);
-	dprintf(2, "%d", c);
-	//printf("%d", c);
-	//printf("qbcd% //(9damo null terminator)"); should print the string but returns -1
-}*/

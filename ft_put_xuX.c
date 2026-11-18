@@ -16,6 +16,9 @@ int	ft_put_xuX(unsigned int nbr, char base_flag, size_t *size_written)
 {
         char *base;
         unsigned int     base_lenght;
+
+        base_lenght = 0;
+        base = NULL;
         if (base_flag == 'x')
         {
                 base_lenght = 16;
