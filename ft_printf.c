@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/18 14:25:42 by saoubell          #+#    #+#             */
+/*   Updated: 2026/11/19 10:52:23 by saoubell         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "ft_printf.h"
 
 int	ft_manage_flags(char flag, va_list *ap, size_t *size_written)
@@ -14,7 +26,9 @@ int	ft_manage_flags(char flag, va_list *ap, size_t *size_written)
 		return (ft_put_xuX(va_arg(*ap, unsigned int), flag, size_written));
 	else if (flag == '%')
 		return (ft_putchar('%', size_written));
-	return(-1);
+	else if (ft_putchar('%', size_written))
+		return -1;
+	return(ft_putchar(flag, size_written));
 }
 
 int	ft_printf(const char *elements, ...)
@@ -32,6 +46,8 @@ int	ft_printf(const char *elements, ...)
 		ret = -1;
 	while (ret != -1 && elements[i])
 	{
+		if (elements[i] == '%' && elements[i + 1] == '\0')
+			ret = -1;
 		if (elements[i] == '%' && elements[i + 1])
 			ret = ft_manage_flags(elements[++i], &ap, &size_written);
 		else

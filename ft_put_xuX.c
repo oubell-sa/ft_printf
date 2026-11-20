@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_put_xuX.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/18 14:26:04 by saoubell          #+#    #+#             */
+/*   Updated: 2026/11/18 14:26:05 by saoubell         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "ft_printf.h"
 
 int     ft_manage_base_flags(unsigned int nbr, size_t *size_written, char *base, unsigned int base_lenght)
